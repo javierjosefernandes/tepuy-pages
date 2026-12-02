@@ -25,11 +25,14 @@ Hard rules, for every task.
   PR or updating its existing PR description. The workflow's own removals
   (the Final gate's temporary worktree, and Cleanup) need no go-ahead.
 - Commit only in the workflow's Freeze step or when I ask.
-- Create and edit the repo's files only in a git worktree (the workflow's
-  Build step), experiments included. In the main checkout, write only the
-  workflow's `.dev/` notes; its `main` branch and tracked files stay as they
-  are. When it's unclear whether a request is headed for `main`, ask. When an
-  experiment ends, ask me whether to remove its worktree and branch.
+- Create and edit the repo's files only in a git worktree, experiments
+  included. Fetch, then create each new worktree, whatever tool makes it, on
+  a new branch off `origin/main`, as in the workflow's Build step; only the
+  Final gate's temporary worktree is instead a detached checkout of the
+  reviewed commit. In the main checkout, write only the workflow's `.dev/`
+  notes; its `main` branch and tracked files stay as they are. When it's
+  unclear whether a request is headed for `main`, ask. When an experiment
+  ends, ask me whether to remove its worktree and branch.
 
 ## Keeping these files useful
 

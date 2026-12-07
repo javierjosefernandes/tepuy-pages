@@ -10,9 +10,12 @@
   coding and the bug check in Goal-driven execution. When a project rule
   conflicts with one of these, follow the rule here and tell me which
   project rule conflicts.
-- Read [Workflow](AGENTS.workflow.md) before starting or reviewing a change
+- For a Factory job, the project’s Factory configuration controls worktree
+  setup, checks, review, and local landing. Keep the project's safety and
+  coding rules and get approval for the exact candidate before landing.
+- For direct repository work only. Read [Workflow](AGENTS.workflow.md) before starting or reviewing a change
   headed for the landing branch.
-- Resolve the landing settings before relying on them. Use the values in
+- For direct repository work only. Resolve the landing settings before relying on them. Use the values in
   `AGENTS.project.md` where set. The landing branch defaults to `main` and
   the merge path defaults to PR when a remote exists and local merge
   otherwise. With remotes, the landing remote defaults to the landing
@@ -101,7 +104,7 @@
      under the push rule above. The range must be exactly the new commit.
      If the push is rejected because the remote advanced, stop and ask me.
 - Commit only at Freeze or when I ask.
-- Make all repo edits in a Git worktree, including experiments. Leave the
+- For direct repository work only. Make all repo edits in a Git worktree, including experiments. Leave the
   main checkout on its branch: never switch branches, create and switch to
   one, or stash there; start a worktree instead. The worktree root is
   `../<repo>-wt/` beside the main checkout unless

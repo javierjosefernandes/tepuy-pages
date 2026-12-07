@@ -1,0 +1,44 @@
+workflow = [{ use = "implement" }, { use = "review" }, { use = "check", script = "local-links" }, { use = "final_review" }]
+repo_path = "."
+
+[landing]
+mode = "local"
+
+[worker]
+adapter = "codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+unattended = "workspace_write"
+program = "/Users/javierfernandes/.local/bin/codex"
+timeout_seconds = 1800
+
+[reviewer]
+adapter = "codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+unattended = "read_only"
+program = "/Users/javierfernandes/.local/bin/codex"
+timeout_seconds = 1800
+
+[worktree]
+branch = "main"
+local = true
+
+[worktree.sync]
+program = "/usr/bin/true"
+timeout_seconds = 20
+
+[worktree.cleanup]
+program = "/Users/javierfernandes/Code/software-factory/.factory-data/project-onboarding/gates/worktree.sh"
+timeout_seconds = 120
+args = ["cleanup"]
+
+[checks.local-links]
+program = "/opt/homebrew/bin/python3.11"
+timeout_seconds = 60
+args = ["/Users/javierfernandes/Code/software-factory/.factory-data/project-onboarding/gates/pages.py"]
+
+[planning]
+port = 8765
+job_base_url = "http://127.0.0.1:8766/jobs"
+project = "tepuy-pages"

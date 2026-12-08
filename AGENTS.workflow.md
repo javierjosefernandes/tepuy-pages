@@ -1,8 +1,10 @@
 # Workflow
 
-Follow these steps for changes headed for the landing branch. Questions,
-exploration, read-only audits, and throwaway experiments skip them. Resolve
-the landing settings using [AGENTS.md](AGENTS.md#before-starting).
+Follow these steps for direct repository work headed for the landing branch.
+Questions, exploration, read-only audits, and throwaway experiments skip them.
+Resolve the landing settings using [AGENTS.md](AGENTS.md#before-starting).
+For a Factory job, use the project’s Factory configuration and session workflow.
+Follow the project safety and coding rules throughout.
 
 The **builder** implements the change and runs **script** steps as pass/fail
 commands. The **reviewer** is a human or an agent instance that did not

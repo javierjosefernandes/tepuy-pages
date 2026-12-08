@@ -5,14 +5,17 @@
 - Read `AGENTS.project.md` if it exists. It can set the landing branch,
   landing remote, base ref, merge path, PR source and target repositories,
   worktree root, size limit, check commands, generated files and
-  directories, untracked inputs, and conventions. Every other rule in
-  Safety and Workflow holds regardless, as do my decisions in Think before
-  coding and the bug check in Goal-driven execution. When a project rule
+  directories, untracked inputs, and conventions. Follow Safety, Think before coding,
+  and the bug check in Goal-driven execution. For direct work, also follow
+  the Workflow instructions. When a project rule
   conflicts with one of these, follow the rule here and tell me which
   project rule conflicts.
-- For a Factory job, the project’s Factory configuration controls worktree
-  setup, checks, review, and local landing. Keep the project's safety and
-  coding rules and get approval for the exact candidate before landing.
+- For a Factory job, use the worktree assigned by Factory. The implementing
+  session commits the change there and submits the exact commit. The local, Git-ignored
+  `.factory.toml` controls preparation, checks, independent review, landing,
+  and cleanup. Record my approval of the exact candidate and landing action
+  through the Factory session. Factory performs the approved landing and any
+  configured push. Follow the project safety and coding rules during the job.
 - For direct repository work only. Read [Workflow](AGENTS.workflow.md) before starting or reviewing a change
   headed for the landing branch.
 - For direct repository work only. Resolve the landing settings before relying on them. Use the values in
@@ -41,9 +44,11 @@
 - Get my explicit approval each time before destructive or outward-facing
   actions, including data deletion, force-pushes, deploys, releases, sending
   messages, real-data migrations, deleting or shutting down external
-  resources, and opening, commenting on, approving, or merging PRs. Get my
-  explicit approval for local merges. Approving and merging a PR remain
-  human actions. Only these are preauthorized:
+  resources, and opening, commenting on, approving, or merging PRs. For a
+  Factory job, record the exact landing approval through its session. For
+  direct work, get my explicit approval for a local merge. A human approves
+  and merges direct-work PRs. The following actions are preauthorized for
+  direct work:
   - A passing PR Final gate authorizes pushing the gated commit to its
     verified destination and opening its intended PR or updating that PR's
     title and description.
@@ -51,7 +56,8 @@
   - Final gate may remove the gate worktree it created for that attempt.
   - Cleanup may remove a verified merged ticket's worktree and local
     branch.
-- A preauthorized push updates one branch ref in one verified repository.
+- For direct work, a preauthorized push updates one branch ref in one
+  verified repository.
   Stop and tell me when a check here fails or cannot be verified.
   1. Destination. Of the URLs Git would push to for the remote, after its
      URL rewriting, pick the one that names the verified repository: the
@@ -72,10 +78,10 @@
      updates that one ref at that URL and nothing else.
   4. If the push is rejected, verify the destination and range again and
      rerun any gate the new state affects before retrying.
-- The landing checkout is the main checkout with the landing branch checked
-  out. Before the AGENTS-only shortcut or a local merge writes there,
-  verify that the main checkout has the landing branch checked out; on
-  another branch or a detached `HEAD`, stop and ask me. Change it only by a
+- For direct work, the landing checkout is the main checkout with the
+  landing branch checked out. Before the AGENTS-only shortcut or a local
+  merge writes there, verify that the main checkout has the landing branch
+  checked out. On another branch or a detached `HEAD`, stop and ask me. Change it only by a
   fast-forward to the intended commit that keeps existing edits and
   untracked and ignored files. Git's merge overwrites ignored files by
   default, and configuration can make it create a merge commit, squash, or

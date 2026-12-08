@@ -13,9 +13,9 @@
 - For a Factory job, use the worktree assigned by Factory. The implementing
   session commits the change there and submits the exact commit. The local, Git-ignored
   `.factory.toml` controls preparation, checks, independent review, landing,
-  and cleanup. Record my approval of the exact candidate and landing action
-  through the Factory session. Factory performs the approved landing and any
-  configured push. Follow the project safety and coding rules during the job.
+  and cleanup. Factory records decisions on the exact candidate and
+  performs the configured landing. Reply in the Factory session when it asks for
+  a decision. Follow the project safety and coding rules during the job.
 - For direct repository work only. Read [Workflow](AGENTS.workflow.md) before starting or reviewing a change
   headed for the landing branch.
 - For direct repository work only. Resolve the landing settings before relying on them. Use the values in
@@ -44,9 +44,9 @@
 - Get my explicit approval each time before destructive or outward-facing
   actions, including data deletion, force-pushes, deploys, releases, sending
   messages, real-data migrations, deleting or shutting down external
-  resources, and opening, commenting on, approving, or merging PRs. For a
-  Factory job, record the exact landing approval through its session. For
-  direct work, get my explicit approval for a local merge. A human approves
+  resources, and opening, commenting on, approving, or merging PRs. Factory
+  uses its configured policy for landing actions. For direct work, get my
+  explicit approval for a local merge. A human approves
   and merges direct-work PRs. The following actions are preauthorized for
   direct work:
   - A passing PR Final gate authorizes pushing the gated commit to its

@@ -11,7 +11,7 @@
   conflicts with one of these, follow the rule here and tell me which
   project rule conflicts.
 - For a Factory job, use the worktree assigned by Factory. The implementing
-  session commits the change there and submits the exact commit. The tracked
+  session commits the change there and submits the exact commit. The local, Git-ignored
   `.factory.toml` controls preparation, checks, independent review, landing,
   and cleanup. Record my approval of the exact candidate and landing action
   through the Factory session. Factory performs the approved landing and any

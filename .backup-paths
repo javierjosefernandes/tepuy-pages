@@ -1,0 +1,3 @@
+# Git-ignored files that can't be regenerated, for Planning's daily encrypted backup.
+# Restore them with `planning-dashboard restore projects.toml tepuy-pages`.
+.factory.toml

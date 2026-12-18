@@ -1,46 +1,27 @@
 # Tepuy Pages
 
-## Project instructions
+## Software Factory workflow
 
-- Read [AGENTS.project.md](AGENTS.project.md) for the project's tracker, checks, and conventions.
-- For Factory tickets, use the assigned worktree. The project's `.factory.toml` defines verification and landing. Reply in the owning session when it asks for a decision.
-- For direct work, use an isolated worktree and run the project's checks on the exact revision.
+Factory leads ticket work. Follow its workflow when project instructions differ. Use the assigned worktree, stay within your role and follow the approved ticket and saved decisions.
 
-## Safety
+- Factory handles setup, checks, independent review, ticket updates and cleanup. The local, Git-ignored `.factory.toml` governs approval, pull requests, merges, pushes and deployments.
+- Let automatic steps proceed without a second approval. Bring manual decisions to the operator in the owning session. Never bypass a gate or publish, merge, push or deploy on Factory’s behalf.
 
-- Keep secrets out of commits, logs, notes, and published material. Preserve existing edits, ignored inputs, and nested repositories.
-- Get explicit approval for local merges and destructive or outward-facing actions. A human approves and merges direct-work PRs.
-- Verify the destination, exact revisions, and outgoing scope before pushing or merging. Fast-forward the approved branch. A requested root-only instruction edit may use the verified landing checkout and direct push after checking permissions and scope.
-- Remove only disposable check worktrees you created or the verified merged ticket’s worktree and branch.
+Read [project instructions](AGENTS.project.md) for this repository’s conventions and checks.
 
-## Guidelines
+## Working rules
 
-Behavioral guidelines to reduce common LLM coding mistakes. Use them with the project-specific instructions above. They favor caution over speed. Use judgment for trivial tasks.
+- State assumptions that affect the outcome and raise blockers early. Pair each step of a plan with a check.
+- Keep changes small, follow local conventions and remove leftovers from your work. Report unrelated problems separately.
+- Reproduce bugs before fixing them, test invalid inputs and compare behavior before and after refactors. Report failed, skipped or incomplete checks.
+- Preserve existing edits, ignored inputs and nested repositories. Keep secrets and private settings out of commits, logs and reports. Ask before taking destructive actions yourself.
+- Use private run directories. Never write to or run from `/tmp` or `/private/tmp`. Leave their contents untouched. Do not control the desktop.
 
-### Think Before Coding
+## Direct work
 
-- State assumptions explicitly and ask when uncertain.
-- Surface meaningful interpretations and tradeoffs before choosing.
-- Point out a simpler approach and push back when warranted.
-- If a requirement is unclear, stop, name what is unclear, and ask.
+These rules apply only when the operator requests work outside Factory.
 
-### Simplicity First
-
-- Write the minimum code that solves the requested problem.
-- Skip speculative features, single-use abstractions, unrequested configurability, and error handling for impossible cases.
-- If 200 lines can be 50, simplify. Ask whether a senior engineer would find the solution overcomplicated.
-
-### Surgical Changes
-
-- Touch only what the task requires. Match the surrounding style and leave adjacent code, comments, and formatting alone.
-- Mention unrelated dead code or broken behavior. Remove pre-existing dead code only when asked.
-- Remove imports, variables, and functions your change made unused.
-- Make every changed line traceable to the request.
-
-### Goal-Driven Execution
-
-- Define a verifiable result. Test invalid inputs for validation, reproduce a bug before fixing it, and verify behavior before and after a refactor.
-- For multi-step work, state a short plan and name the check for each step.
-- Run the checks and iterate until the success criteria are met.
-
-Look for smaller diffs, fewer rewrites from overcomplication, and clarifying questions before implementation.
+- Use an isolated worktree and check the exact revision. For requested edits limited to root instructions, you may use the verified landing checkout and an authorized direct push.
+- Get explicit approval for local merges and external actions. A human approves and merges direct-work pull requests.
+- Verify permissions, destination, revisions and outgoing changes before pushing or merging. Fast-forward only the approved branch.
+- Remove only disposable check worktrees you created or a verified merged ticket’s worktree and branch.

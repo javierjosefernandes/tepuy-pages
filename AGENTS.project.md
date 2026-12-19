@@ -9,3 +9,7 @@ Factory handles status and follow-ups for its jobs. For direct work, file concre
 ## Pages
 
 Check local links after changing a page or moving an asset. Leave publication to the configured workflow.
+
+Factory checks the home page and the privacy, support and roadmap sections. Each section must redirect to its English page and provide a working English fallback link. Keep nonempty translations for de, en, es, fr, it, nl and pt-PT with matching HTML language tags. Local links and fragments must resolve, including links on new pages.
+
+When adding a language or changing a default destination, update the expected routes in Factory’s `integrations/checks/pages-links.py` and its fixtures in the same rollout.

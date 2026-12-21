@@ -4,15 +4,15 @@
 
 Use `tepuy-pages` in Planning. Follow Planning’s `docs/agents/issue-tracker.md`. Keep specs and ADRs here. Put `Planning: tepuy-pages#<number>` in the landing commit, including squash merges.
 
-Factory handles status and follow-ups for its jobs. For direct work, file concrete follow-ups with `capture-issue` from this checkout.
+File concrete follow-ups with `capture-issue` from this checkout.
 
 ## Pages
 
-Check local links after changing a page or moving an asset. Leave publication to the configured workflow.
+After changing a page or moving an asset, check the home page and the privacy, support and roadmap sections locally. Leave publication to the configured workflow.
 
-Factory checks the home page and the privacy, support and roadmap sections. Each section must redirect to its English page and provide a working English fallback link. Keep nonempty translations for de, en, es, fr, it, nl and pt-PT with matching HTML language tags. Local links and fragments must resolve, including links on new pages.
+Each section must redirect to its English page and provide a working English fallback link. Keep nonempty translations for de, en, es, fr, it, nl and pt-PT with matching HTML language tags. Local links and fragments must resolve, including links on new pages.
 
-When adding a language or changing a default destination, update the expected routes in Factory’s `integrations/checks/pages-links.py` and its fixtures in the same rollout.
+When adding a language or changing a default destination, update these instructions and verify every affected route.
 
 ## Risky areas
 

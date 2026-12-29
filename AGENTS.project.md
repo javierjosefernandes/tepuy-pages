@@ -1,20 +1,16 @@
 # Tepuy Pages project instructions
 
-## Planning
+## Site structure
 
-Use `tepuy-pages` in Planning. Follow Planning’s `docs/agents/issue-tracker.md`. Keep specs and ADRs here. Put `Planning: tepuy-pages#<number>` in the landing commit, including squash merges.
+Edit the tracked HTML in place. Start at `index.html`. Each of `privacy/`, `support/` and `roadmap/` has a section index and a page for each language. Keep HTML language tags consistent with the directory. Preserve the English redirect and a visible fallback link that works without scripts.
 
-File concrete follow-ups with `capture-issue` from this checkout.
+## Direct work checks
 
-## Pages
-
-After changing a page or moving an asset, check the home page and the privacy, support and roadmap sections locally. Leave publication to the configured workflow.
-
-Each section must redirect to its English page and provide a working English fallback link. Keep nonempty translations for de, en, es, fr, it, nl and pt-PT with matching HTML language tags. Local links and fragments must resolve, including links on new pages.
-
-When adding a language or changing a default destination, update these instructions and verify every affected route.
+- Check the home page and each section locally after changing a page or moving an asset. Inspect links and fragments in the rendered HTML, including new pages. Resolve relative paths from the referring page.
+- Check the three section indexes and all 21 translations for `de`, `en`, `es`, `fr`, `it`, `nl` and `pt-PT`. Verify nonempty text and correct language tags. For a locale or default destination change, update this matrix and verify every affected route.
+- Leave publication to the configured workflow. Keep screenshots and local test output outside the site.
 
 ## Risky areas
 
-- Check privacy, support and store claims against the approved product information in each affected language. Review previews with synthetic data. Check what external embeds and analytics disclose.
-- For navigation and publishing changes, verify language links, redirects, canonical URLs and the English fallback. Check HTML escaping with punctuation in translated content and links.
+- Verify privacy, support and store claims against approved product information in each affected language. Check what external embeds and analytics disclose. Use synthetic examples only.
+- Exercise navigation, canonical URLs, language switches, redirects and fallback links. Check translated punctuation, escaping and missing anchors before publishing.
